@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Unit 4 Week 2 | Transformation Match</title>
+
+    <style>
+        :root {
+            --navy: #0f2d44;
+            --navy-light: #1f5275;
+            --blue: #1479b8;
+            --blue-light: #eaf5fb;
+            --green: #2f8f4e;
+            --green-light: #eefaf1;
+            --yellow: #f2b705;
+            --yellow-light: #fff8e6;
+            --red: #b42318;
+            --red-light: #fff0ee;
+            --purple: #7b4f9d;
+            --purple-light: #f5eff9;
+            --gray-50: #f8fafc;
+            --gray-100: #eef2f6;
+            --gray-200: #d6e0e8;
+            --gray-400: #8a9bab;
+            --gray-600: #526273;
+            --gray-800: #1f2933;
+            --white: #ffffff;
+            --shadow: 0 12px 28px rgba(15, 45, 68, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #eef3f7;
+            color: var(--gray-800);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.5;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .app-shell {
+            width: min(1120px, calc(100% - 24px));
+            margin: 18px auto 36px;
+        }
+
+        .hero {
+            padding: 24px;
+            color: var(--white);
+            background: var(--navy);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-kicker {
+            margin: 0 0 4px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            line-height: 1.15;
+        }
+
+        .hero p:last-child {
+            margin: 8px 0 0;
+            font-size: 1.05rem;
+        }
+
+        .main-card {
+            margin-top: 18px;
+            padding: clamp(16px, 3vw, 28px);
+            background: var(--white);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+        }
+
+        .progress-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .progress-label {
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .progress-track {
+            flex: 1 1 280px;
+            height: 14px;
+            overflow: hidden;
+            background: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            border-radius: 999px;
+        }
+
+        .progress-fill {
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue), var(--green));
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        .directions {
+            padding: 15px 17px;
+            margin-bottom: 18px;
+            background: var(--blue-light);
+            border-left: 6px solid var(--blue);
+            border-radius: 9px;
+        }
+
+        .directions h2 {
+            margin: 0 0 5px;
+            color: var(--navy);
+            font-size: 1.15rem;
+        }
+
+        .directions p {
+            margin: 0;
+        }
+
+        .challenge-title {
+            margin: 0 0 4px;
+            color: var(--navy);
+            font-size: clamp(1.35rem, 3vw, 1.8rem);
+        }
+
+        .challenge-subtitle {
+            margin: 0 0 16px;
+            color: var(--gray-600);
+        }
+
+        .activity-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .graph-card,
+        .interaction-card {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+        }
+
+        .graph-card {
+            padding: 14px;
+        }
+
+        .graph-heading {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .graph-heading strong {
+            color: var(--navy);
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .legend-line {
+            width: 28px;
+            height: 0;
+            border-top: 4px solid;
+            border-radius: 999px;
+        }
+
+        .legend-line.parent {
+            border-color: #a9b4bd;
+            border-top-style: dashed;
+        }
+
+        .legend-line.transformed {
+            border-color: var(--blue);
+        }
+
+        .graph-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1.2 / 1;
+            overflow: hidden;
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 9px;
+        }
+
+        #graphSvg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .graph-note {
+            margin: 10px 0 0;
+            color: var(--gray-600);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .interaction-card {
+            padding: 16px;
+        }
+
+        .interaction-card h3 {
+            margin: 0 0 5px;
+            color: var(--navy);
+        }
+
+        .interaction-card > p {
+            margin: 0 0 14px;
+            color: var(--gray-600);
+        }
+
+        .card-bank {
+            display: grid;
+            gap: 10px;
+        }
+
+        .transform-card {
+            width: 100%;
+            padding: 12px 13px;
+            color: var(--navy);
+            font-weight: 700;
+            text-align: left;
+            background: var(--white);
+            border: 2px solid #a9c7d9;
+            border-radius: 9px;
+            box-shadow: 0 3px 8px rgba(15, 45, 68, 0.07);
+            transition:
+                transform 0.15s ease,
+                border-color 0.15s ease,
+                background 0.15s ease;
+            user-select: none;
+        }
+
+        .transform-card:hover,
+        .transform-card:focus-visible {
+            border-color: var(--blue);
+            outline: none;
+            transform: translateY(-1px);
+        }
+
+        .transform-card.selected {
+            background: #e7f6ec;
+            border-color: var(--green);
+        }
+
+        .transform-card.correct-card {
+            color: #14532d;
+            background: var(--green-light);
+            border-color: var(--green);
+        }
+
+        .transform-card.incorrect-card {
+            color: #7a1d14;
+            background: var(--red-light);
+            border-color: var(--red);
+        }
+
+        .transform-card[disabled] {
+            cursor: default;
+            opacity: 1;
+        }
+
+        .drop-zone {
+            min-height: 120px;
+            padding: 12px;
+            margin-top: 16px;
+            background: var(--yellow-light);
+            border: 2px dashed #c99a00;
+            border-radius: 10px;
+            transition:
+                background 0.15s ease,
+                border-color 0.15s ease;
+        }
+
+        .drop-zone.drag-over {
+            background: #fff0bd;
+            border-color: var(--navy);
+        }
+
+        .drop-zone-title {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .selected-list {
+            display: grid;
+            gap: 8px;
+        }
+
+        .empty-message {
+            margin: 0;
+            color: var(--gray-600);
+            font-style: italic;
+        }
+
+        .selected-chip {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 10px;
+            background: var(--white);
+            border: 1px solid #d9bf60;
+            border-radius: 8px;
+        }
+
+        .selected-chip span {
+            font-weight: 700;
+        }
+
+        .remove-chip {
+            padding: 3px 8px;
+            color: var(--red);
+            font-weight: 700;
+            background: transparent;
+            border: 1px solid #e4aaa5;
+            border-radius: 6px;
+        }
+
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .primary-button,
+        .secondary-button {
+            min-height: 44px;
+            padding: 10px 17px;
+            font-weight: 700;
+            border-radius: 8px;
+        }
+
+        .primary-button {
+            color: var(--white);
+            background: var(--navy);
+            border: 2px solid var(--navy);
+        }
+
+        .primary-button:hover,
+        .primary-button:focus-visible {
+            background: var(--navy-light);
+            outline: 3px solid rgba(20, 121, 184, 0.25);
+        }
+
+        .secondary-button {
+            color: var(--navy);
+            background: var(--white);
+            border: 2px solid var(--navy);
+        }
+
+        .secondary-button:hover,
+        .secondary-button:focus-visible {
+            background: var(--blue-light);
+            outline: 3px solid rgba(20, 121, 184, 0.2);
+        }
+
+        .primary-button:disabled,
+        .secondary-button:disabled {
+            cursor: not-allowed;
+            opacity: 0.55;
+        }
+
+        .feedback {
+            display: none;
+            padding: 14px 16px;
+            margin-top: 16px;
+            border-left: 6px solid;
+            border-radius: 8px;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: var(--green-light);
+            border-color: var(--green);
+        }
+
+        .feedback.incorrect {
+            background: var(--red-light);
+            border-color: var(--red);
+        }
+
+        .feedback h3 {
+            margin: 0 0 5px;
+        }
+
+        .feedback p {
+            margin: 0;
+        }
+
+        .reveal-panel {
+            display: none;
+            padding: 16px;
+            margin-top: 16px;
+            background: var(--purple-light);
+            border-left: 6px solid var(--purple);
+            border-radius: 9px;
+        }
+
+        .reveal-panel.show {
+            display: block;
+        }
+
+        .reveal-panel h3 {
+            margin: 0 0 8px;
+            color: var(--navy);
+        }
+
+        .equation {
+            padding: 12px;
+            margin: 8px 0 12px;
+            overflow-x: auto;
+            color: var(--navy);
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-align: center;
+            background: var(--white);
+            border: 1px solid #d7c5e4;
+            border-radius: 8px;
+        }
+
+        .reveal-panel ul {
+            margin-bottom: 0;
+        }
+
+        .completion-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .completion-screen.show {
+            display: block;
+        }
+
+        .completion-icon {
+            width: 86px;
+            height: 86px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 14px;
+            color: var(--white);
+            font-size: 2.8rem;
+            background: var(--green);
+            border-radius: 50%;
+            animation: pop 0.45s ease;
+        }
+
+        .completion-screen h2 {
+            margin-bottom: 8px;
+            color: var(--navy);
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+        }
+
+        .completion-screen p {
+            max-width: 720px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        .score-card {
+            max-width: 620px;
+            padding: 18px;
+            margin: 20px auto;
+            text-align: left;
+            background: var(--green-light);
+            border-left: 6px solid var(--green);
+            border-radius: 10px;
+        }
+
+        .score-card h3 {
+            margin-top: 0;
+            color: var(--navy);
+        }
+
+        .score-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .footer-note {
+            margin-top: 18px;
+            color: var(--gray-600);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            border: 0;
+            clip: rect(0, 0, 0, 0);
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+
+            70% {
+                transform: scale(1.12);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 820px) {
+            .activity-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .graph-wrap {
+                aspect-ratio: 1 / 1;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .app-shell {
+                width: min(100% - 12px, 1120px);
+                margin-top: 6px;
+            }
+
+            .hero,
+            .main-card {
+                border-radius: 10px;
+            }
+
+            .hero {
+                padding: 19px;
+            }
+
+            .main-card {
+                padding: 14px;
+            }
+
+            .action-row > button {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="app-shell">
+        <header class="hero">
+            <p class="hero-kicker">Unit 4 • Week 2 • Extra Practice</p>
+            <h1>Transformation Match</h1>
+            <p>Analyze one graph at a time and identify every transformation from the parent function.</p>
+        </header>
+
+        <section class="main-card" aria-labelledby="activityHeading">
+            <div id="activityScreen">
+                <div class="progress-row">
+                    <div id="progressLabel" class="progress-label">
+                        Graph 1 of 4
+                    </div>
+
+                    <div
+                        class="progress-track"
+                        role="progressbar"
+                        aria-label="Activity progress"
+                        aria-valuemin="0"
+                        aria-valuemax="4"
+                        aria-valuenow="0"
+                    >
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="directions">
+                    <h2 id="activityHeading">Directions</h2>
+                    <p>
+                        Compare the gray parent graph with the blue transformed graph.
+                        Drag each correct transformation into the answer area. On a touchscreen,
+                        select a card to add or remove it. Each graph uses at least three transformations.
+                    </p>
+                </div>
+
+                <h2 id="challengeTitle" class="challenge-title"></h2>
+                <p id="challengeSubtitle" class="challenge-subtitle"></p>
+
+                <div class="activity-layout">
+                    <section class="graph-card" aria-labelledby="graphRegionTitle">
+                        <div class="graph-heading">
+                            <strong id="graphRegionTitle">Compare the Graphs</strong>
+
+                            <div class="legend" aria-label="Graph legend">
+                                <span class="legend-item">
+                                    <span class="legend-line parent" aria-hidden="true"></span>
+                                    Parent function
+                                </span>
+
+                                <span class="legend-item">
+                                    <span class="legend-line transformed" aria-hidden="true"></span>
+                                    Transformed function
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="graph-wrap">
+                            <svg
+                                id="graphSvg"
+                                viewBox="0 0 600 500"
+                                role="img"
+                                aria-labelledby="graphTitle graphDescription"
+                            >
+                                <title id="graphTitle">Parent and transformed function graph</title>
+                                <desc id="graphDescription">
+                                    A coordinate plane comparing a parent function and its transformed graph.
+                                </desc>
+                            </svg>
+                        </div>
+
+                        <p class="graph-note">
+                            The transformed equation and key points remain hidden until the correct cards are selected.
+                        </p>
+                    </section>
+
+                    <section class="interaction-card" aria-labelledby="cardBankHeading">
+                        <h3 id="cardBankHeading">Transformation Cards</h3>
+
+                        <p>
+                            Select every transformation that applies. Leave distractors in the card bank.
+                        </p>
+
+                        <div id="cardBank" class="card-bank"></div>
+
+                        <div
+                            id="dropZone"
+                            class="drop-zone"
+                            tabindex="0"
+                            aria-labelledby="dropZoneTitle"
+                        >
+                            <span id="dropZoneTitle" class="drop-zone-title">
+                                Applied Transformations
+                            </span>
+
+                            <div id="selectedList" class="selected-list">
+                                <p class="empty-message">No transformations selected yet.</p>
+                            </div>
+                        </div>
+
+                        <div class="action-row">
+                            <button id="checkButton" class="primary-button" type="button">
+                                Check My Answer
+                            </button>
+
+                            <button id="clearButton" class="secondary-button" type="button">
+                                Clear Selection
+                            </button>
+                        </div>
+
+                        <div
+                            id="feedback"
+                            class="feedback"
+                            role="status"
+                            aria-live="polite"
+                        ></div>
+                    </section>
+                </div>
+
+                <section id="revealPanel" class="reveal-panel" aria-live="polite">
+                    <h3>Transformation Explanation</h3>
+
+                    <div id="equationReveal" class="equation"></div>
+
+                    <div id="explanationReveal"></div>
+
+                    <div class="action-row">
+                        <button id="nextButton" class="primary-button" type="button">
+                            Next Graph
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <section id="completionScreen" class="completion-screen" aria-labelledby="completionHeading">
+                <div class="completion-icon" aria-hidden="true">✓</div>
+
+                <h2 id="completionHeading">Transformation Match Complete!</h2>
+
+                <p>
+                    Great work! You identified the translations, reflections, and dilations
+                    in all four transformed functions.
+                </p>
+
+                <div class="score-card">
+                    <h3>Your Results</h3>
+                    <p><strong>Graphs completed:</strong> 4 of 4</p>
+                    <p id="attemptSummary"></p>
+                    <p>
+                        You are ready to continue to the Unit 4 Week 2 Prove It! assignment.
+                    </p>
+                </div>
+
+                <button id="restartButton" class="primary-button" type="button">
+                    Practice Again
+                </button>
+            </section>
+        </section>
+
+        <p class="footer-note">
+            Your progress is saved in this browser. Clearing browser data or changing devices may remove saved progress.
+        </p>
+    </main>
+
+    <script>
+        "use strict";
+
+        const STORAGE_KEY = "alg2-u4w2-transformation-match-v1";
+
+        const CARD_LIBRARY = {
+            right1: "Translate right 1 unit",
+            right3: "Translate right 3 units",
+            left1: "Translate left 1 unit",
+            left2: "Translate left 2 units",
+            up1: "Translate up 1 unit",
+            up3: "Translate up 3 units",
+            down2: "Translate down 2 units",
+            down4: "Translate down 4 units",
+            reflectX: "Reflect across the x-axis",
+            reflectY: "Reflect across the y-axis",
+            stretch2: "Vertical stretch by a factor of 2",
+            stretch3: "Vertical stretch by a factor of 3",
+            compressHalf: "Vertical compression by a factor of ½",
+            compressThird: "Vertical compression by a factor of ⅓"
+        };
+
+        const challenges = [
+            {
+                id: "quadratic",
+                title: "Graph 1: Quadratic Function",
+                subtitle: "Compare the transformed parabola with the parent function y = x².",
+                parentName: "y = x²",
+                transformedEquation: "g(x) = −2(x − 3)² + 1",
+                correct: ["right3", "reflectX", "stretch2", "up1"],
+                cards: [
+                    "right3",
+                    "left2",
+                    "reflectX",
+                    "reflectY",
+                    "stretch2",
+                    "compressHalf",
+                    "up1"
+                ],
+                xMin: -5,
+                xMax: 7,
+                yMin: -11,
+                yMax: 11,
+                parent: x => x * x,
+                transformed: x => -2 * Math.pow(x - 3, 2) + 1,
+                explanation: [
+                    "The expression (x − 3) shifts the graph right 3 units.",
+                    "The factor 2 creates a vertical stretch by a factor of 2.",
+                    "The negative sign reflects the parabola across the x-axis.",
+                    "The +1 shifts the graph up 1 unit."
+                ]
+            },
+            {
+                id: "absolute",
+                title: "Graph 2: Absolute Value Function",
+                subtitle: "Compare the transformed V-shaped graph with the parent function y = |x|.",
+                parentName: "y = |x|",
+                transformedEquation: "g(x) = ½|x + 2| − 4",
+                correct: ["left2", "compressHalf", "down4"],
+                cards: [
+                    "left2",
+                    "right3",
+                    "compressHalf",
+                    "stretch2",
+                    "down4",
+                    "up3",
+                    "reflectX"
+                ],
+                xMin: -8,
+                xMax: 8,
+                yMin: -7,
+                yMax: 9,
+                parent: x => Math.abs(x),
+                transformed: x => 0.5 * Math.abs(x + 2) - 4,
+                explanation: [
+                    "The expression (x + 2) shifts the graph left 2 units.",
+                    "The factor ½ creates a vertical compression by a factor of ½.",
+                    "The −4 shifts the graph down 4 units."
+                ]
+            },
+            {
+                id: "square-root",
+                title: "Graph 3: Square Root Function",
+                subtitle: "Compare the transformed curve with the parent function y = √x.",
+                parentName: "y = √x",
+                transformedEquation: "g(x) = −√(x − 1) + 3",
+                correct: ["right1", "reflectX", "up3"],
+                cards: [
+                    "right1",
+                    "left1",
+                    "reflectX",
+                    "reflectY",
+                    "up3",
+                    "down2",
+                    "stretch2"
+                ],
+                xMin: -2,
+                xMax: 10,
+                yMin: -4,
+                yMax: 6,
+                parent: x => x >= 0 ? Math.sqrt(x) : NaN,
+                transformed: x => x >= 1 ? -Math.sqrt(x - 1) + 3 : NaN,
+                explanation: [
+                    "The expression (x − 1) shifts the graph right 1 unit.",
+                    "The negative sign outside the radical reflects the graph across the x-axis.",
+                    "The +3 shifts the graph up 3 units."
+                ]
+            },
+            {
+                id: "cubic",
+                title: "Graph 4: Cubic Function",
+                subtitle: "Compare the transformed S-shaped curve with the parent function y = x³.",
+                parentName: "y = x³",
+                transformedEquation: "g(x) = −3(x + 1)³ − 2",
+                correct: ["left1", "reflectX", "stretch3", "down2"],
+                cards: [
+                    "left1",
+                    "right1",
+                    "reflectX",
+                    "reflectY",
+                    "stretch3",
+                    "compressThird",
+                    "down2"
+                ],
+                xMin: -4,
+                xMax: 4,
+                yMin: -12,
+                yMax: 12,
+                parent: x => Math.pow(x, 3),
+                transformed: x => -3 * Math.pow(x + 1, 3) - 2,
+                explanation: [
+                    "The expression (x + 1) shifts the graph left 1 unit.",
+                    "The factor 3 creates a vertical stretch by a factor of 3.",
+                    "The negative sign reflects the graph across the x-axis.",
+                    "The −2 shifts the graph down 2 units."
+                ]
+            }
+        ];
+
+        const state = {
+            currentIndex: 0,
+            completed: [],
+            selected: [],
+            attempts: [0, 0, 0, 0],
+            locked: false
+        };
+
+        const elements = {
+            activityScreen: document.getElementById("activityScreen"),
+            completionScreen: document.getElementById("completionScreen"),
+            progressLabel: document.getElementById("progressLabel"),
+            progressFill: document.getElementById("progressFill"),
+            progressTrack: document.querySelector(".progress-track"),
+            challengeTitle: document.getElementById("challengeTitle"),
+            challengeSubtitle: document.getElementById("challengeSubtitle"),
+            graphSvg: document.getElementById("graphSvg"),
+            cardBank: document.getElementById("cardBank"),
+            dropZone: document.getElementById("dropZone"),
+            selectedList: document.getElementById("selectedList"),
+            checkButton: document.getElementById("checkButton"),
+            clearButton: document.getElementById("clearButton"),
+            feedback: document.getElementById("feedback"),
+            revealPanel: document.getElementById("revealPanel"),
+            equationReveal: document.getElementById("equationReveal"),
+            explanationReveal: document.getElementById("explanationReveal"),
+            nextButton: document.getElementById("nextButton"),
+            restartButton: document.getElementById("restartButton"),
+            attemptSummary: document.getElementById("attemptSummary"),
+            graphDescription: document.getElementById("graphDescription")
+        };
+
+        function shuffle(array) {
+            const copy = [...array];
+
+            for (let i = copy.length - 1; i > 0; i -= 1) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+
+            return copy;
+        }
+
+        function saveState() {
+            const safeState = {
+                currentIndex: state.currentIndex,
+                completed: state.completed,
+                attempts: state.attempts
+            };
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(safeState));
+        }
+
+        function loadState() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+                if (!saved) {
+                    return;
+                }
+
+                if (
+                    Number.isInteger(saved.currentIndex) &&
+                    saved.currentIndex >= 0 &&
+                    saved.currentIndex <= challenges.length
+                ) {
+                    state.currentIndex = saved.currentIndex;
+                }
+
+                if (Array.isArray(saved.completed)) {
+                    state.completed = saved.completed.filter(id =>
+                        challenges.some(challenge => challenge.id === id)
+                    );
+                }
+
+                if (
+                    Array.isArray(saved.attempts) &&
+                    saved.attempts.length === challenges.length
+                ) {
+                    state.attempts = saved.attempts.map(value =>
+                        Number.isFinite(value) && value >= 0 ? value : 0
+                    );
+                }
+            } catch (error) {
+                console.warn("Saved progress could not be loaded.", error);
+            }
+        }
+
+        function resetRoundState() {
+            state.selected = [];
+            state.locked = false;
+
+            elements.feedback.className = "feedback";
+            elements.feedback.innerHTML = "";
+
+            elements.revealPanel.classList.remove("show");
+            elements.checkButton.disabled = false;
+            elements.clearButton.disabled = false;
+        }
+
+        function updateProgress() {
+            const completedCount = state.completed.length;
+            const percent = (completedCount / challenges.length) * 100;
+
+            elements.progressLabel.textContent =
+                `Graph ${Math.min(state.currentIndex + 1, challenges.length)} of ${challenges.length}`;
+
+            elements.progressFill.style.width = `${percent}%`;
+            elements.progressTrack.setAttribute("aria-valuenow", String(completedCount));
+        }
+
+        function renderChallenge() {
+            if (state.currentIndex >= challenges.length) {
+                showCompletion();
+                return;
+            }
+
+            resetRoundState();
+
+            const challenge = challenges[state.currentIndex];
+
+            elements.challengeTitle.textContent = challenge.title;
+            elements.challengeSubtitle.textContent = challenge.subtitle;
+
+            elements.graphDescription.textContent =
+                `A coordinate plane comparing the gray parent function ${challenge.parentName} ` +
+                "with an unlabeled blue transformed function.";
+
+            updateProgress();
+            drawGraph(challenge);
+            renderCardBank(challenge);
+            renderSelectedList();
+
+            elements.nextButton.textContent =
+                state.currentIndex === challenges.length - 1
+                    ? "Finish Activity"
+                    : "Next Graph";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+        function renderCardBank(challenge) {
+            elements.cardBank.innerHTML = "";
+
+            shuffle(challenge.cards).forEach(cardId => {
+                const button = document.createElement("button");
+
+                button.type = "button";
+                button.className = "transform-card";
+                button.dataset.cardId = cardId;
+                button.draggable = true;
+                button.textContent = CARD_LIBRARY[cardId];
+                button.setAttribute("aria-pressed", "false");
+
+                button.addEventListener("click", () => {
+                    if (state.locked) {
+                        return;
+                    }
+
+                    toggleCard(cardId);
+                });
+
+                button.addEventListener("dragstart", event => {
+                    if (state.locked) {
+                        event.preventDefault();
+                        return;
+                    }
+
+                    event.dataTransfer.setData("text/plain", cardId);
+                    event.dataTransfer.effectAllowed = "move";
+                });
+
+                elements.cardBank.appendChild(button);
+            });
+        }
+
+        function toggleCard(cardId) {
+            if (state.selected.includes(cardId)) {
+                state.selected = state.selected.filter(id => id !== cardId);
+            } else {
+                state.selected.push(cardId);
+            }
+
+            clearFeedback();
+            renderSelectedList();
+            updateCardStates();
+        }
+
+        function addCard(cardId) {
+            if (
+                state.locked ||
+                state.selected.includes(cardId) ||
+                !CARD_LIBRARY[cardId]
+            ) {
+                return;
+            }
+
+            state.selected.push(cardId);
+            clearFeedback();
+            renderSelectedList();
+            updateCardStates();
+        }
+
+        function removeCard(cardId) {
+            if (state.locked) {
+                return;
+            }
+
+            state.selected = state.selected.filter(id => id !== cardId);
+            clearFeedback();
+            renderSelectedList();
+            updateCardStates();
+        }
+
+        function renderSelectedList() {
+            elements.selectedList.innerHTML = "";
+
+            if (state.selected.length === 0) {
+                const empty = document.createElement("p");
+
+                empty.className = "empty-message";
+                empty.textContent = "No transformations selected yet.";
+
+                elements.selectedList.appendChild(empty);
+                return;
+            }
+
+            state.selected.forEach(cardId => {
+                const chip = document.createElement("div");
+                const label = document.createElement("span");
+                const removeButton = document.createElement("button");
+
+                chip.className = "selected-chip";
+
+                label.textContent = CARD_LIBRARY[cardId];
+
+                removeButton.type = "button";
+                removeButton.className = "remove-chip";
+                removeButton.textContent = "Remove";
+                removeButton.setAttribute(
+                    "aria-label",
+                    `Remove ${CARD_LIBRARY[cardId]}`
+                );
+
+                removeButton.addEventListener("click", () => removeCard(cardId));
+
+                if (state.locked) {
+                    removeButton.disabled = true;
+                    removeButton.style.display = "none";
+                }
+
+                chip.append(label, removeButton);
+                elements.selectedList.appendChild(chip);
+            });
+        }
+
+        function updateCardStates() {
+            const cards = elements.cardBank.querySelectorAll(".transform-card");
+
+            cards.forEach(card => {
+                const isSelected = state.selected.includes(card.dataset.cardId);
+
+                card.classList.toggle("selected", isSelected);
+                card.setAttribute("aria-pressed", String(isSelected));
+            });
+        }
+
+        function clearFeedback() {
+            elements.feedback.className = "feedback";
+            elements.feedback.innerHTML = "";
+        }
+
+        function checkAnswer() {
+            if (state.locked) {
+                return;
+            }
+
+            const challenge = challenges[state.currentIndex];
+
+            state.attempts[state.currentIndex] += 1;
+            saveState();
+
+            if (state.selected.length === 0) {
+                showFeedback(
+                    false,
+                    "Select at least one transformation before checking your answer."
+                );
+                return;
+            }
+
+            const selectedSet = new Set(state.selected);
+            const correctSet = new Set(challenge.correct);
+
+            const allCorrect =
+                selectedSet.size === correctSet.size &&
+                [...correctSet].every(id => selectedSet.has(id));
+
+            if (allCorrect) {
+                handleCorrectAnswer(challenge);
+                return;
+            }
+
+            const incorrectSelections = state.selected.filter(
+                id => !correctSet.has(id)
+            );
+
+            const missingCount = challenge.correct.filter(
+                id => !selectedSet.has(id)
+            ).length;
+
+            let message = "";
+
+            if (incorrectSelections.length > 0 && missingCount > 0) {
+                message =
+                    "Some selected cards do not match the graph, and at least one correct transformation is still missing.";
+            } else if (incorrectSelections.length > 0) {
+                message =
+                    "One or more selected cards do not match the graph. Remove the distractor and try again.";
+            } else {
+                message =
+                    "The transformations you selected are correct, but the set is incomplete. Look for another change in position, orientation, or scale.";
+            }
+
+            showFeedback(false, message);
+            markIncorrectCards(incorrectSelections);
+        }
+
+        function handleCorrectAnswer(challenge) {
+            state.locked = true;
+
+            if (!state.completed.includes(challenge.id)) {
+                state.completed.push(challenge.id);
+            }
+
+            saveState();
+            updateProgress();
+
+            elements.checkButton.disabled = true;
+            elements.clearButton.disabled = true;
+
+            showFeedback(
+                true,
+                "Correct! You identified every transformation shown in the graph."
+            );
+
+            markCorrectCards(challenge.correct);
+            renderSelectedList();
+            revealExplanation(challenge);
+        }
+
+        function markCorrectCards(correctIds) {
+            elements.cardBank
+                .querySelectorAll(".transform-card")
+                .forEach(card => {
+                    card.disabled = true;
+
+                    if (correctIds.includes(card.dataset.cardId)) {
+                        card.classList.add("correct-card");
+                    }
+                });
+        }
+
+        function markIncorrectCards(incorrectIds) {
+            elements.cardBank
+                .querySelectorAll(".transform-card")
+                .forEach(card => {
+                    card.classList.remove("incorrect-card");
+
+                    if (incorrectIds.includes(card.dataset.cardId)) {
+                        card.classList.add("incorrect-card");
+
+                        window.setTimeout(() => {
+                            card.classList.remove("incorrect-card");
+                        }, 1400);
+                    }
+                });
+        }
+
+        function showFeedback(isCorrect, message) {
+            elements.feedback.className =
+                `feedback show ${isCorrect ? "correct" : "incorrect"}`;
+
+            elements.feedback.innerHTML = `
+                <h3>${isCorrect ? "Correct!" : "Not quite yet"}</h3>
+                <p>${message}</p>
+            `;
+        }
+
+        function revealExplanation(challenge) {
+            elements.equationReveal.textContent = challenge.transformedEquation;
+
+            const listItems = challenge.explanation
+                .map(item => `<li>${item}</li>`)
+                .join("");
+
+            elements.explanationReveal.innerHTML = `
+                <p><strong>Why this graph matches:</strong></p>
+                <ul>${listItems}</ul>
+            `;
+
+            elements.revealPanel.classList.add("show");
+
+            window.setTimeout(() => {
+                elements.revealPanel.scrollIntoView({
+                    behavior: "smooth",
+                    block: "nearest"
+                });
+            }, 100);
+        }
+
+        function nextChallenge() {
+            if (!state.locked) {
+                return;
+            }
+
+            state.currentIndex += 1;
+            saveState();
+
+            if (state.currentIndex >= challenges.length) {
+                showCompletion();
+            } else {
+                renderChallenge();
+            }
+        }
+
+        function showCompletion() {
+            elements.activityScreen.style.display = "none";
+            elements.completionScreen.classList.add("show");
+
+            const totalAttempts = state.attempts.reduce(
+                (sum, value) => sum + value,
+                0
+            );
+
+            const extraAttempts = Math.max(0, totalAttempts - challenges.length);
+
+            elements.attemptSummary.textContent =
+                extraAttempts === 0
+                    ? "You completed every graph correctly on the first check."
+                    : `You used ${totalAttempts} total checks and improved your answer ${extraAttempts} time${extraAttempts === 1 ? "" : "s"}.`;
+
+            state.currentIndex = challenges.length;
+            saveState();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+        function restartActivity() {
+            state.currentIndex = 0;
+            state.completed = [];
+            state.selected = [];
+            state.attempts = [0, 0, 0, 0];
+            state.locked = false;
+
+            localStorage.removeItem(STORAGE_KEY);
+
+            elements.completionScreen.classList.remove("show");
+            elements.activityScreen.style.display = "block";
+
+            renderChallenge();
+        }
+
+        function createSvgElement(tag, attributes = {}) {
+            const element = document.createElementNS(
+                "http://www.w3.org/2000/svg",
+                tag
+            );
+
+            Object.entries(attributes).forEach(([key, value]) => {
+                element.setAttribute(key, String(value));
+            });
+
+            return element;
+        }
+
+        function drawGraph(challenge) {
+            const svg = elements.graphSvg;
+            const width = 600;
+            const height = 500;
+            const padding = 42;
+
+            svg.innerHTML = `
+                <title id="graphTitle">Parent and transformed function graph</title>
+                <desc id="graphDescription">
+                    A coordinate plane comparing a parent function and its transformed graph.
+                </desc>
+            `;
+
+            const xScale = x =>
+                padding +
+                ((x - challenge.xMin) /
+                    (challenge.xMax - challenge.xMin)) *
+                    (width - 2 * padding);
+
+            const yScale = y =>
+                height -
+                padding -
+                ((y - challenge.yMin) /
+                    (challenge.yMax - challenge.yMin)) *
+                    (height - 2 * padding);
+
+            const defs = createSvgElement("defs");
+            const clipPath = createSvgElement("clipPath", {
+                id: "plotClip"
+            });
+
+            clipPath.appendChild(
+                createSvgElement("rect", {
+                    x: padding,
+                    y: padding,
+                    width: width - 2 * padding,
+                    height: height - 2 * padding
+                })
+            );
+
+            defs.appendChild(clipPath);
+            svg.appendChild(defs);
+
+            svg.appendChild(
+                createSvgElement("rect", {
+                    x: padding,
+                    y: padding,
+                    width: width - 2 * padding,
+                    height: height - 2 * padding,
+                    fill: "#ffffff",
+                    stroke: "#cbd5df",
+                    "stroke-width": 1
+                })
+            );
+
+            drawGrid(
+                svg,
+                challenge,
+                xScale,
+                yScale,
+                width,
+                height,
+                padding
+            );
+
+            const curveGroup = createSvgElement("g", {
+                "clip-path": "url(#plotClip)"
+            });
+
+            curveGroup.appendChild(
+                createCurvePath(
+                    challenge.parent,
+                    challenge,
+                    xScale,
+                    yScale,
+                    {
+                        stroke: "#a9b4bd",
+                        "stroke-width": 4,
+                        "stroke-dasharray": "10 8"
+                    }
+                )
+            );
+
+            curveGroup.appendChild(
+                createCurvePath(
+                    challenge.transformed,
+                    challenge,
+                    xScale,
+                    yScale,
+                    {
+                        stroke: "#1479b8",
+                        "stroke-width": 5
+                    }
+                )
+            );
+
+            svg.appendChild(curveGroup);
+        }
+
+        function drawGrid(
+            svg,
+            challenge,
+            xScale,
+            yScale,
+            width,
+            height,
+            padding
+        ) {
+            const xStart = Math.ceil(challenge.xMin);
+            const xEnd = Math.floor(challenge.xMax);
+            const yStart = Math.ceil(challenge.yMin);
+            const yEnd = Math.floor(challenge.yMax);
+
+            for (let x = xStart; x <= xEnd; x += 1) {
+                const pixelX = xScale(x);
+
+                svg.appendChild(
+                    createSvgElement("line", {
+                        x1: pixelX,
+                        y1: padding,
+                        x2: pixelX,
+                        y2: height - padding,
+                        stroke: x === 0 ? "#526273" : "#e3e9ee",
+                        "stroke-width": x === 0 ? 2 : 1
+                    })
+                );
+
+                if (x !== 0 && shouldLabelTick(x, challenge.xMin, challenge.xMax)) {
+                    const label = createSvgElement("text", {
+                        x: pixelX,
+                        y:
+                            challenge.yMin <= 0 && challenge.yMax >= 0
+                                ? Math.min(height - padding - 5, yScale(0) + 18)
+                                : height - padding + 18,
+                        "text-anchor": "middle",
+                        "font-size": 12,
+                        fill: "#526273"
+                    });
+
+                    label.textContent = x;
+                    svg.appendChild(label);
+                }
+            }
+
+            for (let y = yStart; y <= yEnd; y += 1) {
+                const pixelY = yScale(y);
+
+                svg.appendChild(
+                    createSvgElement("line", {
+                        x1: padding,
+                        y1: pixelY,
+                        x2: width - padding,
+                        y2: pixelY,
+                        stroke: y === 0 ? "#526273" : "#e3e9ee",
+                        "stroke-width": y === 0 ? 2 : 1
+                    })
+                );
+
+                if (y !== 0 && shouldLabelTick(y, challenge.yMin, challenge.yMax)) {
+                    const label = createSvgElement("text", {
+                        x:
+                            challenge.xMin <= 0 && challenge.xMax >= 0
+                                ? Math.max(padding + 5, xScale(0) - 8)
+                                : padding - 8,
+                        y: pixelY + 4,
+                        "text-anchor":
+                            challenge.xMin <= 0 && challenge.xMax >= 0
+                                ? "end"
+                                : "end",
+                        "font-size": 12,
+                        fill: "#526273"
+                    });
+
+                    label.textContent = y;
+                    svg.appendChild(label);
+                }
+            }
+
+            const xLabel = createSvgElement("text", {
+                x: width - padding + 9,
+                y:
+                    challenge.yMin <= 0 && challenge.yMax >= 0
+                        ? yScale(0) - 8
+                        : height - padding,
+                "font-size": 14,
+                "font-weight": 700,
+                fill: "#0f2d44"
+            });
+
+            xLabel.textContent = "x";
+            svg.appendChild(xLabel);
+
+            const yLabel = createSvgElement("text", {
+                x:
+                    challenge.xMin <= 0 && challenge.xMax >= 0
+                        ? xScale(0) + 8
+                        : padding + 8,
+                y: padding - 10,
+                "font-size": 14,
+                "font-weight": 700,
+                fill: "#0f2d44"
+            });
+
+            yLabel.textContent = "y";
+            svg.appendChild(yLabel);
+        }
+
+        function shouldLabelTick(value, min, max) {
+            const range = max - min;
+
+            if (range <= 12) {
+                return true;
+            }
+
+            return value % 2 === 0;
+        }
+
+        function createCurvePath(
+            fn,
+            challenge,
+            xScale,
+            yScale,
+            styleAttributes
+        ) {
+            const sampleCount = 900;
+            let pathData = "";
+            let penDown = false;
+            let previousPixelY = null;
+
+            for (let index = 0; index <= sampleCount; index += 1) {
+                const x =
+                    challenge.xMin +
+                    (index / sampleCount) *
+                        (challenge.xMax - challenge.xMin);
+
+                const y = fn(x);
+
+                const valid =
+                    Number.isFinite(y) &&
+                    y >= challenge.yMin - 2 &&
+                    y <= challenge.yMax + 2;
+
+                if (!valid) {
+                    penDown = false;
+                    previousPixelY = null;
+                    continue;
+                }
+
+                const pixelX = xScale(x);
+                const pixelY = yScale(y);
+
+                const jumpTooLarge =
+                    previousPixelY !== null &&
+                    Math.abs(pixelY - previousPixelY) > 120;
+
+                if (!penDown || jumpTooLarge) {
+                    pathData += `M ${pixelX.toFixed(2)} ${pixelY.toFixed(2)} `;
+                    penDown = true;
+                } else {
+                    pathData += `L ${pixelX.toFixed(2)} ${pixelY.toFixed(2)} `;
+                }
+
+                previousPixelY = pixelY;
+            }
+
+            return createSvgElement("path", {
+                d: pathData.trim(),
+                fill: "none",
+                "stroke-linecap": "round",
+                "stroke-linejoin": "round",
+                ...styleAttributes
+            });
+        }
+
+        elements.dropZone.addEventListener("dragover", event => {
+            event.preventDefault();
+
+            if (!state.locked) {
+                elements.dropZone.classList.add("drag-over");
+                event.dataTransfer.dropEffect = "move";
+            }
+        });
+
+        elements.dropZone.addEventListener("dragleave", () => {
+            elements.dropZone.classList.remove("drag-over");
+        });
+
+        elements.dropZone.addEventListener("drop", event => {
+            event.preventDefault();
+            elements.dropZone.classList.remove("drag-over");
+
+            const cardId = event.dataTransfer.getData("text/plain");
+            addCard(cardId);
+        });
+
+        elements.checkButton.addEventListener("click", checkAnswer);
+
+        elements.clearButton.addEventListener("click", () => {
+            if (state.locked) {
+                return;
+            }
+
+            state.selected = [];
+            clearFeedback();
+            renderSelectedList();
+            updateCardStates();
+        });
+
+        elements.nextButton.addEventListener("click", nextChallenge);
+        elements.restartButton.addEventListener("click", restartActivity);
+
+        loadState();
+
+        if (
+            state.currentIndex >= challenges.length ||
+            state.completed.length >= challenges.length
+        ) {
+            showCompletion();
+        } else {
+            renderChallenge();
+        }
+    </script>
+</body>
+</html>
